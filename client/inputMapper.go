@@ -4,8 +4,19 @@ import (
 	"time"
 )
 
+type ActivityType int
+
+const (
+	ActivityPlaying   ActivityType = 0
+	ActivityStreaming ActivityType = 1
+	ActivityListening ActivityType = 2
+	ActivityWatching  ActivityType = 3
+	ActivityCompeting ActivityType = 5
+)
+
 // Activity holds the data for discord rich presence
 type Activity struct {
+	Type ActivityType
 	// What the player is currently doing
 	Details string
 	// The user's current party status
@@ -66,6 +77,7 @@ type Secrets struct {
 
 func mapActivity(activity *Activity) *PayloadActivity {
 	final := &PayloadActivity{
+		Type:    activity.Type,
 		Details: activity.Details,
 		State:   activity.State,
 		Assets: PayloadAssets{

@@ -17,6 +17,7 @@ type Args struct {
 }
 
 type PayloadActivity struct {
+	Type       ActivityType       `json:"type"`
 	Details    string             `json:"details,omitempty"`
 	State      string             `json:"state,omitempty"`
 	Assets     PayloadAssets      `json:"assets,omitempty"`
