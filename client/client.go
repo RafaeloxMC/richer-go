@@ -66,6 +66,31 @@ func SetActivity(activity Activity) error {
 	return nil
 }
 
+func ClearActivity() error {
+	if !logged {
+		return nil
+	}
+
+	payload, err := json.Marshal(Frame{
+		"SET_ACTIVITY",
+		Args{
+			os.Getpid(),
+			nil,
+		},
+		getNonce(),
+	})
+
+	if err != nil {
+		return err
+	}
+
+	var error string = ipc.Send(1, string(payload))
+	if error == "" {
+		return fmt.Errorf("error updating rpc, broken pipe?")
+	}
+	return nil
+}
+
 func getNonce() string {
 	buf := make([]byte, 16)
 	_, err := rand.Read(buf)
